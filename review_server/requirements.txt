@@ -1,0 +1,9 @@
+# The review server's packages for a Linux host with no GPU.
+# The extra index holds CPU-only builds of torch. The default Linux build of
+# torch brings several gigabytes of GPU libraries that a small host cannot use.
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi==0.162.4
+uvicorn==0.54.0
+pydantic==2.14.3
+torch==2.15.0+cpu
+transformers==5.22.2
