@@ -1,0 +1,10 @@
+# Settings that hold addresses, keys or passwords stay off GitHub.
+.streamlit/secrets.toml
+.env
+
+# The model is rebuilt by train_model.py on each machine that needs it.
+# A pickle only loads under the scikit-learn version that wrote it.
+model.joblib
+
+__pycache__/
+.DS_Store

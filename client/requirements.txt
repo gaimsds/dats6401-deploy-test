@@ -1,0 +1,9 @@
+# What the CLIENT needs, and nothing else. Streamlit Community Cloud installs
+# the requirements.txt it finds beside the app file, so this one stays short:
+# a short list is a fast start after the app has been asleep.
+#
+# The client does not need scikit-learn. The model lives on the server.
+streamlit==1.51.0
+requests==2.32.5
+pandas==2.3.2
+altair==5.5.0

@@ -1,0 +1,16 @@
+# Render Blueprint: creates the model server as a free web service.
+# In the Render dashboard choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: dats6401-iris-server
+    runtime: python
+    plan: free
+    rootDir: server
+    buildCommand: pip install -r requirements.txt && python train_model.py
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      # Render's default Python is newer than the pinned packages were tested
+      # on. Pin the version the server was built with.
+      - key: PYTHON_VERSION
+        value: 3.12.11
